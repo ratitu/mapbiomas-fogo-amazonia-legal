@@ -158,7 +158,13 @@
   {
     "week": "2026-10-26",
     "label": "Semana de 2026-10-26",
-    "count": 231,
+    "count": 4613,
     "file": "week_2026-10-26.geojson"
+  },
+  {
+    "week": "2026-11-02",
+    "label": "Semana de 2026-11-02",
+    "count": 2169,
+    "file": "week_2026-11-02.geojson"
   }
 ]

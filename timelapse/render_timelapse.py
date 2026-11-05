@@ -215,7 +215,7 @@ def main():
         SCREEN_CX, SCREEN_CY = W / 2, H / 2
 
     print("carregando dados...")
-    lon, lat, frp, when = carrega_focos(ROOT / "bdqueimadas_2026-05-01_2026-10-27.geojson")
+    lon, lat, frp, when = carrega_focos(ROOT / "bdqueimadas_2026-05-01_2026-11-05.geojson")
     rings = carrega_limite(ROOT / "limites_amazonia_legal.geojson")
     print(f"  {len(lon):,} focos · {len(rings)} anel(is) de limite")
 
