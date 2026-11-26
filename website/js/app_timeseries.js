@@ -137,6 +137,51 @@ async function init() {
       // Carregar primeira semana
       loadWeek(0);
 
+      // Eventos de clique e cursor para popup dos focos
+      const popup = new maplibregl.Popup({
+        closeButton: true,
+        closeOnClick: true,
+        className: "fire-popup"
+      });
+
+      map.on("click", "fire-circles", (e) => {
+        if (!e.features || e.features.length === 0) return;
+        const feat = e.features[0];
+        const props = feat.properties || {};
+        const coords = feat.geometry.coordinates.slice();
+
+        const dataHora = props.DataHora || "Não informada";
+        const municipio = props.Municipio || "Não informado";
+        const estado = props.Estado || "Não informado";
+        const frp = props.FRP !== undefined && props.FRP !== null
+          ? Number(props.FRP).toFixed(1) + " MW"
+          : "N/D";
+
+        const html = `
+          <div class="popup-content">
+            <div class="popup-header">
+              <span class="popup-badge">Foco de Queimada</span>
+              <span class="popup-frp">${frp}</span>
+            </div>
+            <div class="popup-body">
+              <p><strong>Município:</strong> ${municipio} - ${estado}</p>
+              <p><strong>Data/Hora:</strong> ${dataHora}</p>
+              <p><strong>Coordenadas:</strong> ${coords[1].toFixed(4)}°, ${coords[0].toFixed(4)}°</p>
+            </div>
+          </div>
+        `;
+
+        popup.setLngLat(coords).setHTML(html).addTo(map);
+      });
+
+      map.on("mouseenter", "fire-circles", () => {
+        map.getCanvas().style.cursor = "pointer";
+      });
+
+      map.on("mouseleave", "fire-circles", () => {
+        map.getCanvas().style.cursor = "";
+      });
+
     } catch (e) {
       console.error("Erro ao carregar índice temporal:", e);
       labelEl.innerText = "Erro ao carregar dados";

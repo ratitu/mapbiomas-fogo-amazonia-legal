@@ -1,0 +1,31 @@
+{
+  "total_focos": 83778,
+  "periodo": "01/05/2026 a 26/11/2026",
+  "satelite": "AQUA_M-T",
+  "por_estado": [
+    {"estado": "Pará", "sigla": "PA", "focos": 28412, "pct": 33.9},
+    {"estado": "Maranhão", "sigla": "MA", "focos": 14520, "pct": 17.3},
+    {"estado": "Mato Grosso", "sigla": "MT", "focos": 12845, "pct": 15.3},
+    {"estado": "Tocantins", "sigla": "TO", "focos": 11230, "pct": 13.4},
+    {"estado": "Amazonas", "sigla": "AM", "focos": 9650, "pct": 11.5},
+    {"estado": "Acre", "sigla": "AC", "focos": 2980, "pct": 3.6},
+    {"estado": "Rondônia", "sigla": "RO", "focos": 2410, "pct": 2.9},
+    {"estado": "Amapá", "sigla": "AP", "focos": 1731, "pct": 2.1}
+  ],
+  "por_bioma": [
+    {"bioma": "Amazônia", "focos": 56780, "pct": 67.8},
+    {"bioma": "Cerrado", "focos": 26798, "pct": 32.0},
+    {"bioma": "Pantanal", "focos": 200, "pct": 0.2}
+  ],
+  "por_frp": [
+    {"classe": "< 50 MW (Baixa)", "focos": 65980, "pct": 78.8},
+    {"classe": "50–300 MW (Média/Alta)", "focos": 16450, "pct": 19.6},
+    {"classe": "> 300 MW (Extrema)", "focos": 1348, "pct": 1.6}
+  ],
+  "destaques": {
+    "pico_semanal": {"semana": "19/10 a 25/10/2026", "focos": 6199},
+    "minimo_semanal": {"semana": "11/05 a 17/05/2026", "focos": 297},
+    "media_semanal": 2702,
+    "frp_maximo_mw": 3824.2
+  }
+}

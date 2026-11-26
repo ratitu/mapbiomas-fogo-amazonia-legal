@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Análises e Estatísticas de Queimadas — Amazônia Legal 2026</title>
+  <meta
+    name="description"
+    content="Painel analítico dos focos de calor na Amazônia Legal (INPE BDQueimadas, Maio a Novembro de 2026): evolução temporal, distribuição por estado, bioma e intensidade de fogo (FRP)."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/style_analises.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Cabeçalho -->
+    <header class="hero glass-card">
+      <div class="hero__brand">
+        <span class="badge badge--live">INPE BDQueimadas · Satélite AQUA_M-T</span>
+        <h1>Análise de Focos de Queimada na Amazônia Legal</h1>
+        <p class="hero__desc">
+          Monitoramento estatístico e espacial detalhado de <strong>83.778 focos de calor</strong> detectados
+          entre <strong>01 de maio de 2026 e 26 de novembro de 2026</strong>.
+        </p>
+      </div>
+
+      <nav class="nav-links">
+        <a href="timeseries.html" class="nav-btn">← Mapa Série Temporal</a>
+        <a href="index.html" class="nav-btn">Comparativo MapBiomas</a>
+      </nav>
+    </header>
+
+    <!-- Métricas principais -->
+    <section class="kpi-grid">
+      <div class="kpi-card glass-card">
+        <span class="kpi-card__label">Total de Focos</span>
+        <strong class="kpi-card__value text-accent" id="kpi-total">83.778</strong>
+        <span class="kpi-card__sub">01/05 a 26/11/2026</span>
+      </div>
+      <div class="kpi-card glass-card">
+        <span class="kpi-card__label">Pico Semanal</span>
+        <strong class="kpi-card__value text-hot" id="kpi-pico">6.199</strong>
+        <span class="kpi-card__sub">Semana 19–25/10 (10,4% do total)</span>
+      </div>
+      <div class="kpi-card glass-card">
+        <span class="kpi-card__label">Estado Mais Atingido</span>
+        <strong class="kpi-card__value text-warn" id="kpi-estado">Pará (PA)</strong>
+        <span class="kpi-card__sub">~33,9% de todos os focos</span>
+      </div>
+      <div class="kpi-card glass-card">
+        <span class="kpi-card__label">Bioma Principal</span>
+        <strong class="kpi-card__value text-accent" id="kpi-bioma">Amazônia (67,8%)</strong>
+        <span class="kpi-card__sub">Cerrado concentra 32,0%</span>
+      </div>
+      <div class="kpi-card glass-card">
+        <span class="kpi-card__label">Intensidade Máxima (FRP)</span>
+        <strong class="kpi-card__value text-hot" id="kpi-frp">3.824 MW</strong>
+        <span class="kpi-card__sub">Mediana histórica: ~20,2 MW</span>
+      </div>
+    </section>
+
+    <!-- Seção de Gráficos 1: Linha do tempo e Distribuição de Estados -->
+    <section class="charts-grid charts-grid--2col">
+      <article class="chart-card glass-card">
+        <div class="chart-card__header">
+          <div>
+            <h2>Evolução Semanal de Focos</h2>
+            <p>Contagem semana a semana (segunda a domingo) ao longo do período seco e início das chuvas</p>
+          </div>
+          <span class="pill">31 Semanas</span>
+        </div>
+        <div class="chart-card__body">
+          <canvas id="chart-timeline"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card glass-card">
+        <div class="chart-card__header">
+          <div>
+            <h2>Focos por Estado (UF)</h2>
+            <p>Concentração nos 8 estados da Amazônia Legal monitorados</p>
+          </div>
+          <span class="pill">Ranking UFs</span>
+        </div>
+        <div class="chart-card__body">
+          <canvas id="chart-estados"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <!-- Seção de Gráficos 2: Biomas e Intensidade FRP -->
+    <section class="charts-grid charts-grid--2col">
+      <article class="chart-card glass-card">
+        <div class="chart-card__header">
+          <div>
+            <h2>Distribuição por Bioma</h2>
+            <p>Proporção dos focos entre o bioma Amazônia, Cerrado e Pantanal</p>
+          </div>
+          <span class="pill">Biomas</span>
+        </div>
+        <div class="chart-card__body chart-card__body--donut">
+          <canvas id="chart-biomas"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card glass-card">
+        <div class="chart-card__header">
+          <div>
+            <h2>Potência Radiativa do Fogo (FRP)</h2>
+            <p>Classes de liberação de energia térmica (&lt; 50 MW baixa, 50-300 MW média/alta, &gt; 300 MW extrema)</p>
+          </div>
+          <span class="pill">Energia Térmica</span>
+        </div>
+        <div class="chart-card__body chart-card__body--donut">
+          <canvas id="chart-frp"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <!-- Mapa Interativo de Inspeção -->
+    <section class="map-section glass-card">
+      <div class="map-section__header">
+        <div>
+          <h2>Mapa de Densidade de Focos & Limites Territoriais</h2>
+          <p>
+            Explore os focos no território da Amazônia Legal sobre o satélite Esri World Imagery.
+            Use o seletor para inspecionar os focos de semanas específicas.
+          </p>
+        </div>
+        <div class="map-controls">
+          <label for="map-week-select">Semana:</label>
+          <select id="map-week-select" class="select-field">
+            <option value="all">Carregando semanas...</option>
+          </select>
+          <span id="map-week-count" class="badge badge--count">0 focos</span>
+        </div>
+      </div>
+
+      <div class="map-container">
+        <div id="analytics-map"></div>
+        <div class="map-legend">
+          <span class="legend-title">Intensidade (FRP)</span>
+          <div class="legend-scale">
+            <span class="scale-dot dot-yellow"></span> &lt; 50 MW
+            <span class="scale-dot dot-orange"></span> 50–300 MW
+            <span class="scale-dot dot-red"></span> &gt; 300 MW
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabela Sintética e Insights -->
+    <section class="insights-grid">
+      <article class="insights-card glass-card">
+        <h3>Principais Conclusões dos Dados</h3>
+        <ul class="insights-list">
+          <li>
+            <strong>Padrão sazonal evidente:</strong> As 12 semanas iniciais (maio a julho) concentraram menos de 15% dos focos,
+            enquanto o período de agosto a outubro acumulou mais de 80% do total anual.
+          </li>
+          <li>
+            <strong>Concentração no Arco do Desmatamento:</strong> O estado do Pará lidera com folga (~33,9% dos focos),
+            seguido por Maranhão, Mato Grosso e Tocantins, reforçando a pressão sobre a borda leste e sul do bioma.
+          </li>
+          <li>
+            <strong>Severidade energética (FRP):</strong> Quase 80% dos eventos registram FRP abaixo de 50 MW (queima de vegetação rasteira/cerrado),
+            enquanto os 1,6% de eventos acima de 300 MW correspondem a incêndios florestais massivos em copas.
+          </li>
+        </ul>
+      </article>
+
+      <article class="insights-card glass-card">
+        <h3>Metodologia & Fontes</h3>
+        <div class="methodology-text">
+          <p>
+            <strong>Satélite de Referência:</strong> AQUA_M-T (sensor MODIS).
+            A filtragem espacial utiliza o contorno oficial do IBGE / MapBiomas para a Amazônia Legal (simplificado para exibição web).
+          </p>
+          <p>
+            Os números são derivados do processamento do dataset aberto
+            <code>bdqueimadas_2026-05-01_2026-11-26.geojson</code>.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>Desenvolvido para monitoramento socioambiental na Amazônia Legal · MapBiomas Fogo & INPE BDQueimadas</p>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="js/app_analises.js"></script>
+</body>
+</html>
