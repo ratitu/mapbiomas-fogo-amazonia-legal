@@ -1,91 +1,146 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fogo na Amazônia Legal — MapBiomas Fogo</title>
-    <meta
-      name="description"
-      content="Área queimada na Amazônia Legal com MapBiomas Fogo e MapLibre Globe"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="/assets/index-CKvWVL-9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-ChniP1nP.css">
-  </head>
-  <body>
-    <div class="viewport">
-      <div id="map"></div>
-      <div class="brand glass-panel">
-        <div class="brand-orbit">
-          <svg class="brand-ring" viewBox="0 0 40 40">
-            <circle cx="20" cy="20" r="14" fill="none" stroke="rgba(208,84,44,0.4)" stroke-width="1" stroke-dasharray="6 6" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passeio na Mata — Monitoramento de Fogo e Queimadas na Amazônia Legal</title>
+  <meta
+    name="description"
+    content="Plataforma de monitoramento geoespacial de queimadas e cicatrizes de fogo na Amazônia Legal (MapBiomas Fogo & INPE BDQueimadas). Por @passeionamata."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style_home.css" />
+</head>
+<body>
+  <div class="site-container">
+    <!-- Header / Brand -->
+    <header class="header glass-card">
+      <div class="header__brand">
+        <img src="assets/logo.png" alt="Logo Passeio na Mata" class="brand-logo" />
+        <div>
+          <span class="badge badge--brand">Projeto Socioambiental · @passeionamata</span>
+          <h1 class="header__title">Monitoramento de Fogo na Amazônia Legal</h1>
+        </div>
+      </div>
+      <div class="header__actions">
+        <a href="https://github.com/ratitu/mapbiomas-fogo-amazonia-legal" target="_blank" rel="noopener" class="btn btn--github">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
           </svg>
-          <svg class="brand-ring-2" viewBox="0 0 40 40">
-            <circle cx="20" cy="20" r="10" fill="none" stroke="rgba(229,168,83,0.35)" stroke-width="1" stroke-dasharray="4 8" />
-          </svg>
-          <div class="brand-dot"></div>
-        </div>
-        <div class="brand-text">
-          <h1>Fogo na Amazônia Legal</h1>
-          <p>MapBiomas Fogo · Globo MapLibre</p>
-        </div>
+          Código no GitHub
+        </a>
+      </div>
+    </header>
+
+    <!-- Apresentação do Projeto -->
+    <section class="intro glass-card">
+      <div class="intro__content">
+        <h2>Sobre o Projeto</h2>
+        <p>
+          O projeto <strong>Fogo na Amazônia Legal</strong> é uma iniciativa independente e de dados abertos desenvolvida por 
+          <strong>@passeionamata</strong>. O objetivo é dar transparência, visibilidade e acesso simplificado aos dados 
+          históricos e em tempo real sobre queimadas, incêndios florestais e cicatrizes de fogo em todo o território da 
+          Amazônia Legal brasileira.
+        </p>
+        <p>
+          Combinando imagens de satélite de alta resolução (<strong>Esri World Imagery</strong>), modelos computacionais do 
+          <strong>Google Earth Engine</strong>, rasters oficiais do <strong>MapBiomas Fogo</strong> e dados pontuais de focos de calor do 
+          <strong>INPE BDQueimadas</strong> (Satélite de referência AQUA_M-T), a plataforma oferece três experiências complementares 
+          de exploração visual e analítica.
+        </p>
+      </div>
+    </section>
+
+    <!-- Módulos / Ferramentas -->
+    <section class="modules-grid">
+      <article class="module-card glass-card">
+        <div class="module-card__badge">Mapa Temporal</div>
+        <h3>⏱️ Série Temporal Semanal de Focos</h3>
+        <p>
+          Visualizador interativo dos <strong>83.778 focos de calor</strong> detectados pelo INPE (Maio a Novembro de 2026). 
+          Controles de reprodução semanal (play/pause/slider), dimensionamento por potência radiativa (FRP) e 
+          inspeção com popups detalhados por município e data/hora.
+        </p>
+        <a href="timeseries.html" class="module-link">Acessar Série Temporal →</a>
+      </article>
+
+      <article class="module-card glass-card">
+        <div class="module-card__badge">Gráficos & Métricas</div>
+        <h3>📊 Painel Analítico & Estatístico</h3>
+        <p>
+          Estatísticas consolidadas e gráficos interativos: curva de evolução temporal, ranking dos estados (Pará, Maranhão, Mato Grosso), 
+          distribuição por bioma (Amazônia, Cerrado e Pantanal) e análise de severidade térmica do fogo.
+        </p>
+        <a href="analises.html" class="module-link">Ver Painel de Análises →</a>
+      </article>
+
+      <article class="module-card glass-card">
+        <div class="module-card__badge">Cicatrizes de Fogo</div>
+        <h3>🗺️ Comparativo Histórico MapBiomas</h3>
+        <p>
+          Dois mapas sincronizados lado a lado comparando a área total queimada em hectares: 
+          <strong>Período 1 (2023–2026)</strong> versus <strong>Período 2 (2019–2022)</strong> com rasters de cicatriz do 
+          MapBiomas carregados dinamicamente via Google Earth Engine.
+        </p>
+        <a href="comparativo.html" class="module-link">Abrir Comparativo →</a>
+      </article>
+    </section>
+
+    <!-- Termos de Uso e Licença -->
+    <section class="license-section glass-card">
+      <div class="license-header">
+        <span class="badge badge--license">Licença de Uso</span>
+        <h2>Termos de Uso e Licenciamento</h2>
       </div>
 
-      <div class="search glass-panel">
-        <span class="search-label">Períodos</span>
-        <div class="view-tabs">
-          <button class="view-tab is-active" data-view="comparison">Comparação</button>
-          <button class="view-tab" data-view="period1">2023–2026</button>
-          <button class="view-tab" data-view="period2">2019–2022</button>
+      <div class="license-body">
+        <div class="license-highlight">
+          <p class="license-name">
+            <strong>Licença:</strong> Creative Commons Atribuição-NãoComercial-CompartilhaIgual (CC BY-NC-SA 4.0)
+          </p>
+          <p class="license-author">
+            <strong>Titularidade / Autoria:</strong> @passeionamata
+          </p>
         </div>
-      </div>
 
-      <div class="status glass-panel">
-        <span class="status-dot"></span>
-        <span class="status-text">Carregando dados de fogo…</span>
-      </div>
-
-      <aside class="panel panel-left glass-panel">
-        <header class="panel-header">
-          <div>
-            <span class="kicker">Mapa</span>
-            <h2>Área queimada</h2>
+        <div class="license-rules">
+          <div class="rule-box rule-box--allow">
+            <h4>✅ O que é permitido:</h4>
+            <ul>
+              <li><strong>Uso Livre para fins educacionais, de pesquisa e não comerciais:</strong> Você tem total liberdade para estudar, compartilhar, adaptar e reproduzir os dados, mapas e visualizações.</li>
+              <li><strong>Compartilhamento sob mesma licença:</strong> Qualquer trabalho derivado deve obrigatoriamente manter a licença CC BY-NC-SA e a atribuição a <em>@passeionamata</em>.</li>
+            </ul>
           </div>
-        </header>
-        <div class="panel-section">
-          <div class="section-row">
-            <span class="mono">Período 1</span>
-            <span class="chip" id="stat-period1">— ha</span>
-          </div>
-          <div class="section-row">
-            <span class="mono">Período 2</span>
-            <span class="chip chip-alt" id="stat-period2">— ha</span>
-          </div>
-        </div>
-        <div class="panel-section">
-          <span class="kicker">Camadas</span>
-          <label class="toggle-row">
-            <input type="checkbox" id="toggle-boundary" checked />
-            <span>Limite da Amazônia Legal</span>
-          </label>
-          <label class="toggle-row">
-            <input type="checkbox" id="toggle-sync" checked />
-            <span>Sincronizar visão</span>
-          </label>
-        </div>
-        <footer class="panel-footer">
-          <button id="reset-view" class="btn-primary">Recentralizar</button>
-        </footer>
-      </aside>
 
-      <div class="attribution">
-        <a href="https://github.com/ratitu" target="_blank" rel="noopener">Created by ratitu</a> · Dados: MapBiomas Fogo · Imagem: Esri
+          <div class="rule-box rule-box--restrict">
+            <h4>🚫 Restrições Obrigatórias:</h4>
+            <ul>
+              <li><strong>Uso Não Comercial:</strong> Não é permitido o uso, comercialização ou exploração econômica deste código, dos mapas ou das análises sem autorização prévia.</li>
+              <li><strong>Vedação Absoluta a Fins Eleitorais:</strong> <u>É expressamente proibido o uso deste projeto, no todo ou em parte, para qualquer tipo de propaganda eleitoral, campanha partidária, promoção de candidaturas ou disputas político-eleitorais.</u></li>
+              <li><strong>Manutenção de Créditos:</strong> Todos os produtos e derivados finais devem manter visíveis a licença e os créditos às fontes públicas (INPE, MapBiomas e @passeionamata).</li>
+            </ul>
+          </div>
+        </div>
       </div>
-    </div>
-  </body>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <p>
+          <strong>Passeio na Mata (@passeionamata)</strong> &middot; Amazônia Legal, Brasil.
+        </p>
+        <p class="footer__disclaimer">
+          Fontes públicas de dados: INPE BDQueimadas, MapBiomas Fogo, IBGE e Esri.
+        </p>
+      </div>
+    </footer>
+  </div>
+</body>
 </html>
